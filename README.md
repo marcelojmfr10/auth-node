@@ -1,15 +1,55 @@
-# Rest Project + TypeScript
+# 08-user-store
 
-Este proyecto previamente inicializado tiene todo lo necesario para trabajar con TypeScript, Express y Rest.
+API de tienda: autenticación con validación por correo, categorías, productos y subida de imágenes.
 
-Cada paso de su configuración ya se ha realizado previamente en el curso, por lo que solo es necesario clonar el proyecto y comenzar a trabajar.
+## Stack
 
+- Express 4.18.2
+- TypeScript 5.2.2
+- Mongoose 8.14.0
+- JWT 9.0.2
 
-## Instalación
+## Arquitectura
 
-1. Clonar .env.template a .env y configurar las variables de entorno
-2. Ejecutar `npm install` para instalar las dependencias
-3. En caso de necesitar base de datos, configurar el docker-compose.yml y ejecutar `docker-compose up -d` para levantar los servicios deseados.
-4. Llenar la base de datos con los datos de prueba ejecutando `npm run seed`
-5. Ejecutar `npm run dev` para levantar el proyecto en modo desarrollo
+- Express: routes → controller → service → modelo Mongoose.
+- JWT con middleware `validateJWT`.
 
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/presentation/` | auth, category, products, file-upload, images, middlewares, services |
+| `src/domain/` | DTOs, entidades, errores |
+| `src/data/` | Modelos Mongoose y seed |
+| `src/config/` | Adaptadores bcrypt, jwt, uuid; env |
+
+## Puesta en marcha
+
+```bash
+npm install
+cp .env.template .env   # completar valores
+npm run dev
+```
+
+### Variables de entorno
+
+Definidas a partir de `.env.template`:
+
+- `MONGO_URL`
+- `MONGO_DB_NAME`
+- `PORT`
+- `JWT_SEED`
+- `SEND_EMAIL`
+- `MAILER_SERVICE`
+- `MAILER_EMAIL`
+- `MAILER_SECRET_KEY`
+- `WEBSERVICE_URL`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `npm run dev` | `tsnd --respawn --clear src/app.ts` |
+| `npm run build` | `rimraf ./dist && tsc` |
+| `npm start` | `npm run build && node dist/app.js` |
+| `npm run seed` | `ts-node-dev ./src/data/seed/seed.ts` |
